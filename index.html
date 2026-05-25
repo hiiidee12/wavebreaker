@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WaveBreaker - Breathing Exercise Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Ambient Background -->
+    <div class="ambient-bg" id="ambientBg"></div>
+
+    <!-- Wave Canvas -->
+    <canvas id="waveCanvas"></canvas>
+
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🌊</span>
+                <h1>WaveBreaker</h1>
+            </div>
+            <div class="header-controls">
+                <button class="icon-btn" id="soundToggle" title="Toggle Sound">
+                    <span class="icon">🔇</span>
+                </button>
+                <button class="icon-btn" id="themeToggle" title="Toggle Theme">
+                    <span class="icon">🌙</span>
+                </button>
+                <button class="icon-btn" id="historyBtn" title="Session History">
+                    <span class="icon">📊</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Breathing Visualization -->
+        <div class="breathing-container">
+            <!-- Progress Ring -->
+            <svg class="progress-ring" viewBox="0 0 200 200">
+                <circle class="progress-ring__bg" cx="100" cy="100" r="90" />
+                <circle class="progress-ring__fill" id="progressRing" cx="100" cy="100" r="90" />
+            </svg>
+
+            <!-- Breathing Circle -->
+            <div class="breathing-circle" id="breathingCircle">
+                <div class="breathing-circle__inner">
+                    <div class="breathing-circle__glow"></div>
+                    <span class="breathing-text" id="breathingText">Ready</span>
+                </div>
+            </div>
+
+            <!-- Phase Indicator -->
+            <div class="phase-dots" id="phaseDots">
+                <span class="phase-dot active" data-phase="inhale">Inhale</span>
+                <span class="phase-dot" data-phase="hold1">Hold</span>
+                <span class="phase-dot" data-phase="exhale">Exhale</span>
+                <span class="phase-dot" data-phase="hold2">Hold</span>
+            </div>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat">
+                <span class="stat-label">Time</span>
+                <span class="stat-value" id="sessionTimer">0:00</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Cycles</span>
+                <span class="stat-value" id="cycleCount">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Technique</span>
+                <span class="stat-value" id="currentTechnique">4-7-8</span>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <!-- Technique Selector -->
+            <div class="technique-selector">
+                <button class="technique-btn active" data-technique="478">
+                    <span class="technique-name">4-7-8 Relaxing</span>
+                    <span class="technique-desc">Calming breath</span>
+                </button>
+                <button class="technique-btn" data-technique="box">
+                    <span class="technique-name">Box Breathing</span>
+                    <span class="technique-desc">Equal rhythm</span>
+                </button>
+                <button class="technique-btn" data-technique="coherent">
+                    <span class="technique-name">4-4-4 Coherent</span>
+                    <span class="technique-desc">Heart coherence</span>
+                </button>
+                <button class="technique-btn" data-technique="custom">
+                    <span class="technique-name">Custom</span>
+                    <span class="technique-desc">Your pattern</span>
+                </button>
+            </div>
+
+            <!-- Custom Pattern Inputs -->
+            <div class="custom-inputs" id="customInputs" style="display: none;">
+                <div class="input-group">
+                    <label>Inhale (s)</label>
+                    <input type="number" id="customInhale" min="1" max="20" value="4">
+                </div>
+                <div class="input-group">
+                    <label>Hold (s)</label>
+                    <input type="number" id="customHold1" min="0" max="20" value="4">
+                </div>
+                <div class="input-group">
+                    <label>Exhale (s)</label>
+                    <input type="number" id="customExhale" min="1" max="20" value="4">
+                </div>
+                <div class="input-group">
+                    <label>Hold (s)</label>
+                    <input type="number" id="customHold2" min="0" max="20" value="4">
+                </div>
+            </div>
+
+            <!-- Start/Stop Button -->
+            <button class="start-btn" id="startBtn">
+                <span class="start-btn__text">Begin Session</span>
+                <span class="start-btn__icon">▶</span>
+            </button>
+        </div>
+
+        <!-- History Modal -->
+        <div class="modal" id="historyModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Session History</h2>
+                    <button class="modal-close" id="modalClose">✕</button>
+                </div>
+                <div class="modal-body" id="historyList">
+                    <p class="empty-state">No sessions recorded yet.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
